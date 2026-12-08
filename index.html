@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps Study Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and dense
+   IDEA a survey map: the course is a route with a station per phase, the AI track a second line running alongside
+   PICTURE the route itself, each station a ring that fills as subtopics are done
+   COLOUR sea blue band, land white ground, contour brown for gaps, route magenta for progress
+   TYPE Overpass 800 + Overpass
+   LAYOUT title and big % over the route band; below it, weeks with large hanging week labels and topic cards; phone stacks route vertically */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4eef2);--sea:light-dark(#bfe3ee,#123341);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d5dcd8,#2a4654);--mute:light-dark(#4f6470,#9fb4bd);--gap:light-dark(#a8551b,#ee9a5e);--gapbg:light-dark(#fbe9db,#3a2618);--route:light-dark(#d6127e,#ff5cab);--half:light-dark(#f6c6df,#6e2a4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sea)}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:22px;line-height:1.2;margin:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.lede{margin:10px 0 0;max-width:62ch;color:var(--ink)}
+.big{text-align:right}
+.big b{display:block;font-weight:800;font-size:clamp(48px,8vw,80px);line-height:1;color:var(--route)}
+.big span{font-size:15px;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:18px;font-size:15px}
+.meta label{display:flex;gap:8px;align-items:center}
+input,button{font:inherit;color:inherit}
+input[type=date],input[type=search]{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-height:44px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.route{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:30px}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:31px;height:6px;border-radius:3px;background:var(--ink);opacity:.85}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:none;border:0;padding:0 2px 6px;border-radius:10px}
+.ring{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--route) calc(var(--p)*1%),var(--card) 0);border:4px solid var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+.ring i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:18px}
+.st.here .ring{outline:4px solid var(--gap);outline-offset:3px}
+.st strong{margin-top:10px;font-weight:800;font-size:15px;line-height:1.2}
+.st small{font-size:13px;color:var(--mute);white-space:nowrap}
+.ai{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:22px;padding:12px 16px;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+.ai b{font-weight:800}
+.track{height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px);overflow:hidden}
+.track span{display:block;height:100%;background:var(--route);border-radius:5px}
+.ai em{font-style:normal;font-size:15px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar input{flex:1 1 200px}
+.save{font-size:13px;color:var(--mute);margin-left:auto;white-space:nowrap}
+.week{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.week.now{position:relative}
+.wk b{display:block;font-weight:800;font-size:34px;line-height:1}
+.wk span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;margin-top:6px}
+.wk .tag{display:inline-block;margin-top:10px;background:var(--gap);color:#fff;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px}
+.cards{display:grid;gap:16px}
+.ph{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:-6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card.aic{border-left:6px dashed var(--route)}
+.ch{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.cnt{font-size:14px;color:var(--mute);white-space:nowrap}
+.src{font-size:14px;color:var(--mute);margin:4px 0 0}
+.note{font-size:14px;margin:6px 0 0;color:var(--gap)}
+.mini{height:6px;border-radius:3px;background:var(--line);margin:12px 0 6px;overflow:hidden}
+.mini span{display:block;height:100%;background:var(--route)}
+ul{list-style:none;margin:6px 0 0;padding:0}
+li{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+li.done .tx{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.box{flex:none;width:44px;height:44px;margin:-8px 0 -8px -10px;display:grid;place-items:center;background:none;border:0;border-radius:8px}
+.box::before{content:"";width:22px;height:22px;border:2px solid var(--ink);border-radius:5px;background:var(--card)}
+.box[data-s="1"]::before{background:linear-gradient(135deg,var(--half) 50%,var(--card) 50%);border-color:var(--route)}
+.box[data-s="2"]::before{background:var(--route) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--route)}
+.tx{padding-top:2px}
+.gap{display:inline-block;font-size:13px;font-weight:600;color:var(--gap);background:var(--gapbg);padding:0 7px;border-radius:6px;margin-right:6px;white-space:nowrap}
+.cov{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);padding:0 7px;border-radius:6px;margin-right:6px}
+.sl{font-size:13px;color:var(--route);font-weight:600;white-space:nowrap;margin-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .box{width:24px;height:24px;margin:0}
+.legend .box::before{width:18px;height:18px}
+.empty{padding:40px 0;color:var(--mute)}
+.dlg{display:none;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.dlg.on{display:flex}
+.lnk{background:none;border:0;text-decoration:underline;min-height:44px;padding:0 6px;font-size:14px}
+.lnk.red{color:var(--gap);font-weight:600}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.week{grid-template-columns:minmax(0,1fr);gap:12px}.wk{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.wk b{font-size:28px}.wk span,.wk .tag{margin:0}}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr);gap:4px}.route::before{left:31px;right:auto;top:20px;bottom:20px;width:6px;height:auto}.st{flex-direction:row;text-align:left;gap:14px;padding:4px 0}.ring{width:54px;height:54px;flex:none}.ring i{width:32px;height:32px;font-size:15px}.st strong{margin:0;flex:1}.head{grid-template-columns:minmax(0,1fr)}.big{text-align:left}.ai{grid-template-columns:minmax(0,1fr) auto}.ai .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.ring,.track span,.mini span{transition:all .35s ease}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<div class="head">
+<div>
+<h1>DevOps study roadmap</h1>
+<p class="lede">Built from the 40 PDFs in your PNex Notes folder (Pathnex course notes plus the questions folder). Study order follows your DevOps Roadmap 2026 PDF: foundations first, then cloud, containers, IaC, CI/CD, observability, and security. AI for DevOps runs alongside from week 1, a little each day. Topics marked <span class="gap">(gap)</span> are common L1 questions your PDFs don't cover well.</p>
+</div>
+<div class="big"><b id="pct">0%</b><span id="tot">0 of 0 subtopics done</span></div>
+</div>
+<div class="meta">
+<label for="start">Start date <input type="date" id="start"></label>
+<span id="nowtxt"></span>
+</div>
+<nav class="route" id="route" aria-label="Phases"></nav>
+<div class="ai" id="aibar"></div>
+</div>
+</header>
+<div class="bar">
+<div class="wrap" role="toolbar" aria-label="Filter">
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="left" aria-pressed="false">Not done</button>
+<button class="chip" data-f="gap" aria-pressed="false">Gaps only</button>
+<button class="chip" data-f="week" aria-pressed="false">This week</button>
+<input type="search" id="q" placeholder="Search subtopics, e.g. NAT, rebase, PromQL" aria-label="Search subtopics">
+<span class="save" id="save">Saved in this browser</span>
+</div>
+</div>
+<main class="band" style="padding-top:20px">
+<div class="wrap">
+<div class="legend"><span><i class="box" data-s="0"></i>To do</span><span><i class="box" data-s="1"></i>Studying</span><span><i class="box" data-s="2"></i>Done</span><span>Tap a box to move it along.</span></div>
+<div id="weeks"></div>
+</div>
+</main>
+<footer class="band" style="padding-top:0">
+<div class="wrap" style="border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between">
+<span>16 weeks, 7 phases, AI for DevOps alongside. Extra notes for every (gap) item come in step 2.</span>
+<span><button class="lnk" id="exp">Export progress</button><label class="lnk" for="imp" style="cursor:pointer;display:inline-flex;align-items:center">Import progress</label><input type="file" id="imp" accept="application/json,.json" hidden><button class="lnk" id="reset">Reset all progress</button><span class="dlg" id="dlg">Clear every tick? <button class="lnk red" id="yes">Yes, reset</button><button class="lnk" id="no">Cancel</button></span></span>
+</div>
+</footer>
+<script>
+{
+const PH=["Foundations","Cloud","Containers and orchestration","Infrastructure as code","CI/CD","Observability","Security and reliability"];
+const T=[
+{k:"linux",n:1,p:0,name:"Linux",src:"Linux Commands, Linux Questions, Linux_Scripting",i:["File system, paths, file and directory commands (ls, find, grep vs egrep, less, head, tail, wc, diff)","Permissions, ownership, users, groups, sudoers, inode","Processes and services (ps, top, kill, systemctl, journalctl)","Disk and memory (df, du, free, mount)","Networking commands (ip, ss, netstat, ping, curl, traceroute, nslookup/dig)","SSH keys and remote access","Package management (apt, yum), tar, gzip","Bash scripting: variables, loops, conditions, functions, exit codes, cron","(gap) Troubleshooting scenarios: high CPU, disk full, service not starting, cannot SSH"]},
+{k:"net",n:2,p:0,name:"Networking basics",gap:1,note:"Only partly covered (ports page in Important Topics, 4XX and 5XX Errors).",i:["OSI and TCP/IP layers, TCP vs UDP","DNS resolution step by step, record types","HTTP/HTTPS request flow, status codes 4xx and 5xx (your 4XX and 5XX Errors PDF)","Common port numbers","CIDR and subnetting basics","Load balancer, reverse proxy, Nginx basics"]},
+{k:"git",n:3,p:0,name:"Git",src:"Git, Git Interview Questions",i:["Setup, clone, commit, push, pull vs fetch","Branching strategies (Git Flow, trunk-based)","Merge vs rebase, resolving conflicts","Reset (soft, mixed, hard) vs revert, stash, cherry-pick","Clone vs fork, pull requests and code review","Hooks and pre-commit checks"]},
+{k:"aws",n:4,p:1,name:"AWS",src:"Aws Notes, Quick Revision, Important Topics, Azure with Aws Services",i:["IAM: users, groups, roles, policies, MFA, STS","VPC: subnets (public vs private), route tables, IGW, NAT gateway, peering, Transit Gateway","Security groups vs NACLs, bastion host, Session Manager","EC2, AMIs, pricing (On-Demand, Reserved, Spot, Savings Plans), Auto Scaling","ELB: ALB vs NLB","Storage: S3 (classes, pricing, versioning, lifecycle), EBS, EFS, Glacier","Route 53, CloudFront","CloudWatch, CloudTrail","Lambda and serverless, EC2 vs Lambda","Databases: RDS, Aurora, DynamoDB, ElastiCache","SQS vs SNS","EKS, ECS, Fargate","Landing Zone, Control Tower, Organizations","Cost tools: Cost Explorer, Budgets, Trusted Advisor","Azure and Azure DevOps equivalents of each AWS service"]},
+{k:"docker",n:5,p:2,name:"Docker",src:"Docker, Docker Hub_Registry, Sample Docker file",i:["Containers vs VMs, images, layers, Docker Engine","Dockerfile instructions (CMD vs ENTRYPOINT, COPY vs ADD), best practices","Multi-stage builds, image size reduction","Volumes and bind mounts","(gap) Docker networking (bridge, host, overlay)","Docker Compose","Registries: Docker Hub vs private registry (ECR, Harbor), docker login, push and pull"]},
+{k:"k8s",n:6,p:2,name:"Kubernetes",src:"Kubernetes, Kubernetes_Interview_Notes, Yaml format for different kinds, Kubernetes upgrade steps, EKS Data",i:["Architecture: API server, etcd, scheduler, controller manager, kubelet, kube-proxy","What happens when you create a Pod","Pods, init containers, ReplicaSets, Deployments, StatefulSets, DaemonSets, Jobs, CronJobs","Services (ClusterIP, NodePort, LoadBalancer), Ingress, how outside traffic reaches a Pod","ConfigMaps and Secrets","Probes: liveness, readiness, startup","Scheduling: node affinity, pod affinity and anti-affinity, taints and tolerations","Storage: PV, PVC, StorageClass","Autoscaling: HPA, VPA, Cluster Autoscaler","Rolling updates and rollbacks","RBAC, namespaces, resource requests and limits","EKS cluster upgrade steps","Debugging: CrashLoopBackOff, ImagePullBackOff, Pending pods, OOMKilled (kubectl logs, describe, events, exec)"]},
+{k:"helm",n:7,p:2,name:"Helm",src:"Helm, Helm Lab",i:["Chart structure (Chart.yaml, values.yaml, templates)","Install, upgrade, rollback, release history","Values per environment (dev, stage, prod)","Templating basics: helpers, conditionals, loops"]},
+{k:"argo",n:8,p:2,name:"Argo CD and GitOps",src:"ArgoCD, Helm Lab",i:["GitOps principles: Git as source of truth","Application object, sync (manual vs auto), health, drift detection, self-heal","Deploying Helm charts with Argo CD on EKS","RBAC and multi-team setup"]},
+{k:"tf",n:9,p:3,name:"Terraform",src:"Terraform, Terraform Questions, Terraform CLI Output",i:["Workflow: init, fmt, validate, plan, apply, destroy","Providers, resources, variables, outputs, data blocks","State: where it lives, remote backend (S3), state locking and unlock, drift","Import existing resources, terraform state show","Modules and workspaces","count vs for_each, depends_on","Lifecycle: create_before_destroy, prevent_destroy, ignore_changes","Provisioners, null_resource, taint (and replace)","Handling sensitive values","Reading plan output (+ create, ~ change, - destroy)"]},
+{k:"ans",n:10,p:3,name:"Ansible",src:"Ansible, Ansible Playbook Run Results, Ansible installation in a Virtual Environment",i:["Agentless model, SSH, control node vs managed nodes","Inventory, ad hoc commands, playbooks, roles","Modules (file, package, service, template), handlers","Variables, facts, conditionals, loops","Reading playbook run results (ok, changed, failed, skipped)","Ansible vs Terraform"]},
+{k:"ci",n:11,p:4,name:"GitLab CI and Jenkins",src:"CI_CD, Quick Revision, Important Topics",i:["CI vs continuous delivery vs continuous deployment","GitLab: .gitlab-ci.yml, stages, jobs, runners, artifacts, variables","(gap) Jenkins: declarative vs scripted pipeline, agents, Jenkinsfile, plugins","Deployment strategies: rolling, blue/green, canary","Artifact repositories (Nexus, Artifactory, ECR)","End-to-end pipeline: code, build, scan, image, push, Helm or Argo CD deploy"]},
+{k:"chg",n:12,p:4,name:"Change management",src:"CAB_CR_Freeze",i:["Change request types: standard, normal, emergency","CAB review checklist, rollback plan, change freeze windows"]},
+{k:"mon",n:13,p:5,name:"Monitoring and logging",src:"DataDog, ELK, EKS Prometheus Grafana Setup, 4XX and 5XX Errors",i:["Metrics vs logs vs traces","Datadog: agent install (Linux, Helm), dashboards, monitors, APM, integrations","ELK: Elasticsearch, Logstash or Beats, Kibana; shards and replicas formula; ILM","Prometheus and Grafana on EKS (kube-prometheus-stack)","(gap) PromQL basics and alert rules","Troubleshooting 5xx errors (500, 502, 503, 504)"]},
+{k:"kafka",n:14,p:5,name:"Kafka",src:"Kafka, Kafka_Interview_QA",i:["Brokers, topics, partitions, offsets, replication, ISR","Producers, consumers, consumer groups, rebalancing","ZooKeeper vs KRaft","Message ordering, commit modes","Security: listeners, SASL/JAAS, ACLs; MSK and Confluent"]},
+{k:"tls",n:15,p:6,name:"SSL/TLS",src:"SSL Certificate",i:["How TLS works (handshake, certificate chain)","Self-signed vs CA-signed, generating a CSR with openssl","Installing a certificate on Nginx, AWS ACM","(gap) Debugging expired or mismatched certificates"]},
+{k:"sec",n:16,p:6,name:"DevSecOps",src:"Secutity Tools",i:["SAST (SonarQube, Semgrep), SCA (Snyk, Trivy), DAST (OWASP ZAP)","Container and IaC scanning","Secrets management (AWS Secrets Manager, Vault, Kubernetes Secrets)","Where each scan sits in the pipeline"]},
+{k:"sre",n:17,p:6,name:"SRE",src:"SRE",i:["SLI, SLO, SLA, error budgets","Toil and automation","Incident response, runbooks, on-call","Postmortems and RCA, MTTR and MTTD"]}
+];
+const AI={k:"ai",name:"AI for DevOps",src:"RAG (the only AI PDF). Everything below except RAG is a (gap) I'll fill in step 2.",i:["RAG: embeddings, vector databases, chunking, retriever, RAG vs fine-tuning (covered)","(gap) LLM basics for engineers: tokens, context window, hallucination, prompt structure","(gap) AI agents: what makes an agent (LLM plus tools plus loop), agents vs chatbots","(gap) MCP (Model Context Protocol) and how agents call tools like kubectl, AWS, GitHub","(gap) AI coding assistants in daily DevOps work (writing Terraform, Dockerfiles, pipelines) and reviewing their output","(gap) AIOps: anomaly detection, alert noise reduction, AI-assisted RCA","(gap) Guardrails: least-privilege access for agents, human approval for production changes, secrets safety, audit logs","(gap) Running AI workloads: GPUs on Kubernetes, model serving, cost basics"]};
+/* week plan: topics (with item slices for 2-week topics) and the AI item for that fortnight */
+const W=[
+[["linux"]],[["net"]],[["git"]],
+[["aws",0,8]],[["aws",8,15]],
+[["docker"]],
+[["k8s",0,7]],[["k8s",7,13]],
+[["helm"],["argo"]],
+[["tf"]],[["ans"]],
+[["ci"],["chg"]],
+[["mon"]],[["kafka"]],
+[["tls"],["sec"]],[["sre"]]
+];
+const TK={};T.forEach(t=>TK[t.k]=t);
+const id=(k,j)=>k+"-"+j;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=d=>MON[d.getMonth()]+" "+d.getDate();
+const LS="devops-roadmap-v1";
+let st={s:{},start:ymd(new Date()),t:0};
+try{const l=JSON.parse(localStorage.getItem(LS)||"null");if(l&&l.s)st=l}catch(e){}
+let filter="all",q="";
+const $=x=>document.getElementById(x);
+const allIds=()=>{const a=[];T.forEach(t=>t.i.forEach((_,j)=>a.push(id(t.k,j))));AI.i.forEach((_,j)=>a.push(id("ai",j)));return a};
+const stat=x=>st.s[x]||0;
+const curWeek=()=>{const s=parse(st.start);if(!s)return 0;const now=new Date();now.setHours(0,0,0,0);return Math.floor((now-s)/864e5/7)+1};
+const phaseOf=w=>TK[W[w][0][0]].p;
+function counts(ids){let d=0,h=0;ids.forEach(x=>{const v=stat(x);if(v==2)d++;else if(v==1)h++});return{d,h,n:ids.length}}
+function item(k,j,txt){
+  const x=id(k,j),v=stat(x);let g="",t=txt;
+  if(t.startsWith("(gap) ")){g='<span class="gap">(gap)</span>';t=t.slice(6)}
+  else if(k==="ai"&&t.endsWith(" (covered)")){g='<span class="cov">covered</span>';t=t.slice(0,-10)}
+  const lab=["to do","studying","done"][v];
+  return '<li class="'+(v==2?"done":"")+'"><button class="box" data-id="'+x+'" data-s="'+v+'" aria-label="'+esc(t)+': '+lab+'. Tap to change."></button><span class="tx">'+g+esc(t)+(v==1?'<span class="sl">studying</span>':'')+'</span></li>';
+}
+function show(k,j,txt){
+  if(filter==="left"&&stat(id(k,j))==2)return false;
+  if(filter==="gap"&&!(txt.startsWith("(gap)")||(TK[k]&&TK[k].gap)))return false;
+  if(q&&!txt.toLowerCase().includes(q)&&!(TK[k]||AI).name.toLowerCase().includes(q))return false;
+  return true;
+}
+function card(t,a,b,extra){
+  a=a||0;b=b==null?t.i.length:b;
+  const js=[];for(let j=a;j<b;j++)if(show(t.k,j,t.i[j]))js.push(j);
+  if(!js.length)return "";
+  const c=counts(t.i.map((_,j)=>id(t.k,j)));
+  const part=(a>0||b<t.i.length)?' <span class="cnt">part '+(a?2:1)+' of 2</span>':"";
+  return '<article class="card'+(extra||"")+'"><div class="ch"><h2>'+(t.n?t.n+". ":"")+esc(t.name)+(t.gap?' <span class="gap">(gap)</span>':"")+part+'</h2><span class="cnt">'+c.d+" of "+c.n+" done"+(c.h?", "+c.h+" studying":"")+'</span></div>'+
+  (t.src?'<p class="src">Sources: '+esc(t.src)+'</p>':"")+(t.note?'<p class="note">'+esc(t.note)+'</p>':"")+
+  '<div class="mini"><span style="width:'+(c.n?c.d/c.n*100:0)+'%"></span></div><ul>'+js.map(j=>item(t.k,j,t.i[j])).join("")+'</ul></article>';
+}
+function render(){
+  const all=allIds(),c=counts(all),pct=Math.round(c.d/c.n*100);
+  $("pct").textContent=pct+"%";
+  $("tot").textContent=c.d+" of "+c.n+" subtopics done"+(c.h?", "+c.h+" studying":"");
+  $("start").value=st.start;
+  const cw=curWeek(),s0=parse(st.start);
+  $("nowtxt").textContent=cw<1?"Starts in "+(1-cw)*7+" days or less":cw>16?"All 16 weeks are behind you. Keep revising.":"You are in week "+cw+" of 16: "+W[cw-1].map(x=>TK[x[0]].name).join(" and ")+", plus "+AI.i[Math.floor((cw-1)/2)].replace(/^\(gap\) /,"").split(":")[0]+" on the AI track.";
+  $("route").innerHTML=PH.map((p,pi)=>{
+    const ids=[];T.filter(t=>t.p===pi).forEach(t=>t.i.forEach((_,j)=>ids.push(id(t.k,j))));
+    const k=counts(ids),ws=W.map((w,i)=>i).filter(i=>phaseOf(i)===pi);
+    const here=cw>=ws[0]+1&&cw<=ws[ws.length-1]+1;
+    return '<button class="st'+(here?" here":"")+'" data-go="w'+(ws[0]+1)+'" style="--p:'+(k.d/k.n*100)+'" aria-label="Phase '+(pi+1)+' '+p+', '+k.d+' of '+k.n+' done. Jump to it."><span class="ring"><i>'+(pi+1)+'</i></span><strong>'+p+'</strong><small>Wk '+(ws[0]+1)+(ws.length>1?"–"+(ws[ws.length-1]+1):"")+" · "+k.d+"/"+k.n+'</small></button>';
+  }).join("");
+  const ac=counts(AI.i.map((_,j)=>id("ai",j)));
+  $("aibar").innerHTML='<b>AI for DevOps, alongside</b><div class="track"><span style="width:'+(ac.d/ac.n*100)+'%"></span></div><em>'+ac.d+" of "+ac.n+' done</em>';
+  let h="";
+  W.forEach((w,i)=>{
+    const wn=i+1;
+    if(filter==="week"&&wn!==cw)return;
+    const ws=s0?new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+i*7):null,we=ws?new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+6):null;
+    let body=w.map(x=>card(TK[x[0]],x[1],x[2])).join("");
+    if(i%2===0){const aj=i/2;if(show("ai",aj,AI.i[aj])){const sub={k:"ai",name:"AI for DevOps, weeks "+wn+"–"+(wn+1),src:AI.src,i:AI.i};body+=aiCard(sub,aj)}}
+    if(!body)return;
+    const first=i===0||phaseOf(i-1)!==phaseOf(i);
+    h+='<section class="week'+(wn===cw?" now":"")+'" id="w'+wn+'"><div class="wk"><b>Week '+wn+'</b><span>'+(ws?fmt(ws)+" – "+fmt(we):"")+'</span>'+(wn===cw?'<span class="tag">You are here</span>':"")+'</div><div class="cards">'+(first?'<div class="ph">Phase '+(phaseOf(i)+1)+": "+PH[phaseOf(i)]+'</div>':"")+body+'</div></section>';
+  });
+  $("weeks").innerHTML=h||'<p class="empty">Nothing matches this filter. Try All, or clear the search.</p>';
+}
+function aiCard(t,j){
+  const c=counts(AI.i.map((_,x)=>id("ai",x)));
+  return '<article class="card aic"><div class="ch"><h2>'+esc(t.name)+'</h2><span class="cnt">Track: '+c.d+" of "+c.n+' done</span></div><p class="src">'+(j===0?"Sources: "+esc(AI.src):"A little each day alongside the main topic.")+'</p><ul>'+item("ai",j,AI.i[j])+'</ul></article>';
+}
+/* saving: this browser's localStorage; Export/Import moves progress between devices */
+const setSave=t=>{$("save").textContent=t};
+function persist(){
+  st.t=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(st));setSave("Saved in this browser")}catch(e){setSave("Could not save in this browser")}
+}
+setSave("Saved in this browser");
+$("exp").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(st,null,2)],{type:"application/json"});
+  const u=URL.createObjectURL(blob),l=document.createElement("a");
+  l.href=u;l.download="devops-progress-"+ymd(new Date())+".json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+});
+$("imp").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d||typeof d.s!=="object")throw 0;st={s:d.s,start:parse(d.start)?d.start:st.start,t:0};persist();render();setSave("Progress imported")}catch(err){setSave("That file isn't a progress export")}
+  e.target.value="";
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".box[data-id]");
+  if(b){const x=b.dataset.id;const v=(stat(x)+1)%3;if(v)st.s[x]=v;else delete st.s[x];persist();render();const nb=document.querySelector('.box[data-id="'+x+'"]');if(nb)nb.focus();return}
+  const g=e.target.closest("[data-go]");
+  if(g){if(filter!=="all"){filter="all";chips();render()}const el=$(g.dataset.go);if(el)el.scrollIntoView({behavior:"smooth"});return}
+  const c=e.target.closest(".chip");
+  if(c){filter=c.dataset.f;chips();render()}
+});
+function chips(){document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===filter))}
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+$("start").addEventListener("change",e=>{if(parse(e.target.value)){st.start=e.target.value;persist();render()}});
+$("reset").addEventListener("click",()=>{$("dlg").classList.add("on");$("reset").style.display="none"});
+$("no").addEventListener("click",()=>{$("dlg").classList.remove("on");$("reset").style.display=""});
+$("yes").addEventListener("click",()=>{st.s={};persist();render();$("dlg").classList.remove("on");$("reset").style.display=""});
+render();
+}
+</script>
+</body>
+</html>
